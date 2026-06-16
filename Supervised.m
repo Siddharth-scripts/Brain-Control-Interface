@@ -13,6 +13,7 @@ TestInputs=Inputs(:,NTest);
 TestTargets=Targets(:,NTest);
 %%
 [net, tr] = train(CreateNet(TrainInputs,TrainTargets), TrainInputs, TrainTargets);
+save('EEG_ANN_Model.mat','net','tr');
 EpochCounts = tr.num_epochs;
 [TrainMSE, TestMSE, TrainErrorRate, TestErrorRate]  = GetMSEs(net, TrainInputs, TrainTargets, TestInputs, TestTargets);
 end
